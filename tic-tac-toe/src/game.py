@@ -3,7 +3,7 @@ Game class for tic-tac-toe game.
 Orchestrates game flow using Board class.
 """
 
-from .board import Board
+from board import Board
 
 class Game:
     """Orchestrates tic-tac-toe game flow."""

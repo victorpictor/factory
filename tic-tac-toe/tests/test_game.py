@@ -170,3 +170,48 @@ class TestGame:
         status = game.get_status()
         assert status['status'] == 'won'
         assert status['winner'] == 'X'
+    
+    def test_game_over_state_handling(self):
+        """Test trying to play after game is won with message validation."""
+        game = Game()
+        
+        # Play until win
+        game.play_turn(0, 0)  # X
+        game.play_turn(1, 0)  # O
+        game.play_turn(0, 1)  # X
+        game.play_turn(1, 1)  # O
+        game.play_turn(0, 2)  # X wins
+        
+        # Try to play another move after game is over
+        result = game.play_turn(1, 2)
+        assert result['success'] == False
+        assert 'already over' in result['message'].lower()
+        assert result['winner'] == 'X'
+    
+    def test_win_message_validation(self):
+        """Test that win messages contain 'wins'."""
+        game = Game()
+        
+        # Play until X wins (top row)
+        game.play_turn(0, 0)  # X
+        game.play_turn(1, 0)  # O
+        game.play_turn(0, 1)  # X
+        game.play_turn(1, 1)  # O
+        result = game.play_turn(0, 2)  # X wins
+        
+        assert result['success'] == True
+        assert result['winner'] == 'X'
+        assert 'wins' in result['message'].lower()
+        
+        # Test with O win (vertical in column 2)
+        game2 = Game()
+        game2.play_turn(0, 0)  # X at (0,0)
+        game2.play_turn(0, 2)  # O at (0,2)
+        game2.play_turn(1, 0)  # X at (1,0)
+        game2.play_turn(1, 2)  # O at (1,2)
+        game2.play_turn(0, 1)  # X at (0,1)
+        result2 = game2.play_turn(2, 2)  # O at (2,2) - O wins vertically in column 2
+        
+        assert result2['success'] == True
+        assert result2['winner'] == 'O'
+        assert 'wins' in result2['message'].lower()
