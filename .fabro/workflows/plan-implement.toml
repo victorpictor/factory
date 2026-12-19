@@ -1,0 +1,6 @@
+_version = 1
+
+[workflow]
+name = "plan-implement"
+description = "Plan, approve, implement, and simplify a change"
+graph = "workflow.fabro"
