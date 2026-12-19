@@ -215,3 +215,23 @@ class TestGame:
         assert result2['success'] == True
         assert result2['winner'] == 'O'
         assert 'wins' in result2['message'].lower()
+    
+    def test_complete_game_scenario_with_validation(self):
+        """Test complete game scenario with comprehensive validation (from original test_implementation.py)."""
+        game = Game()
+        
+        # Play a complete game exactly as in test_implementation.py
+        moves = [(0, 0), (1, 0), (0, 1), (1, 1), (0, 2)]
+        results = []
+        for move in moves:
+            results.append(game.play_turn(*move))
+        
+        # Validate final result as in original test
+        final_result = results[-1]
+        assert final_result['winner'] == 'X', "X should win"
+        assert 'wins' in final_result['message'].lower(), "Should report win"
+        
+        # Test game over state handling exactly as in original test
+        result = game.play_turn(1, 2)
+        assert result['success'] == False, "Should not allow moves after game over"
+        assert 'already over' in result['message'].lower(), "Should report game over"
