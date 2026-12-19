@@ -11,6 +11,16 @@ id = "local"
 [environments.local]
 provider = "local"
 
+[run.scm]
+owner = "victorpictor"
+repository = "factory"
+
+
+# Commit each stage onto a per-run branch inside the target repository.
+[run.run_branch]
+enabled = true
+push = true
+
 # Auto-create pull requests on successful workflow runs (GitHub targets only).
 [run.pull_request]
 enabled = false
