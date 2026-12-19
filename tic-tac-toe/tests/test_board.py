@@ -237,5 +237,3 @@ class TestBoard:
             board.make_move(*move)
         
         assert board.get_game_state() == 'draw'
-
-# End of TestBoard class

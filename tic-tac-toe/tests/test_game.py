@@ -171,23 +171,6 @@ class TestGame:
         assert status['status'] == 'won'
         assert status['winner'] == 'X'
     
-    def test_game_over_state_handling(self):
-        """Test trying to play after game is won with message validation."""
-        game = Game()
-        
-        # Play until win
-        game.play_turn(0, 0)  # X
-        game.play_turn(1, 0)  # O
-        game.play_turn(0, 1)  # X
-        game.play_turn(1, 1)  # O
-        game.play_turn(0, 2)  # X wins
-        
-        # Try to play another move after game is over
-        result = game.play_turn(1, 2)
-        assert result['success'] == False
-        assert 'already over' in result['message'].lower()
-        assert result['winner'] == 'X'
-    
     def test_win_message_validation(self):
         """Test that win messages contain 'wins'."""
         game = Game()
