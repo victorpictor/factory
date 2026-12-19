@@ -23,5 +23,5 @@ push = true
 
 # Auto-create pull requests on successful workflow runs (GitHub targets only).
 [run.pull_request]
-enabled = false
+enabled = true
 draft = true
