@@ -1,7 +1,7 @@
 _version = 1
 
 [workflow]
-name = "plan-implement"
+name = "new-feature"
 description = "Plan, approve, implement, and simplify a change"
 graph = "workflow.fabro"
 

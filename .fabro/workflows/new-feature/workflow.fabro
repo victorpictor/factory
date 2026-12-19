@@ -1,4 +1,4 @@
-digraph PlanImplement {
+digraph NewFeature {
     graph [goal="Plan, approve, implement, and simplify a change"]
     rankdir=LR
 
