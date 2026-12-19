@@ -217,12 +217,23 @@ class TestBoard:
         
         # Reset and test draw
         board.reset()
-        # Fill board without a winner (impossible with alternating X/O, but testing)
-        # For a real draw, we'd need to simulate a full board
-        
-        # Fill the board
-        for i in range(3):
-            for j in range(3):
-                board.make_move(i, j)
+        # Simulate a draw (no winner, full board)
+        # This is a valid draw sequence:
+        # X O X
+        # X O O  
+        # O X X
+        draw_moves = [
+            (0, 0),  # X
+            (0, 1),  # O
+            (0, 2),  # X
+            (1, 0),  # X
+            (1, 1),  # O
+            (2, 0),  # O
+            (1, 2),  # O
+            (2, 2),  # X
+            (2, 1),  # X (last move)
+        ]
+        for move in draw_moves:
+            board.make_move(*move)
         
         assert board.get_game_state() == 'draw'
