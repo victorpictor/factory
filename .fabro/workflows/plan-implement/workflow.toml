@@ -1,0 +1,17 @@
+_version = 1
+
+[workflow]
+name = "plan-implement"
+description = "Plan, approve, implement, and simplify a change"
+graph = "workflow.fabro"
+
+[run.environment]
+id = "local"
+
+[environments.local]
+provider = "local"
+
+# Auto-create pull requests on successful workflow runs (GitHub targets only).
+[run.pull_request]
+enabled = false
+draft = true

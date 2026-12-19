@@ -3,8 +3,7 @@
 
 _version = 1
 
-# Auto-create pull requests on successful workflow runs.
-[run.pull_request]
+[llm.providers.bedrock]
+base_url = "https://bedrock-runtime.us-east-1.amazonaws.com"
 enabled = true
-draft = true
-# auto_merge = true
+default_model = "qwen3-coder-next"
