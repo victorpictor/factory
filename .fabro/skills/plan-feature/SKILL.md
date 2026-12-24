@@ -1,5 +1,5 @@
 ---
-name: grill-plan-bdd
+name: plan-feature
 description: Plans a feature or change through a strict three-phase workflow: (1) grill the user on ambiguities and edge cases, (2) present a structured implementation/behavior plan for confirmation, and (3) translate the confirmed plan into inline declarative BDD Gherkin specifications without creating .feature files.
 ---
 

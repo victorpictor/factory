@@ -1,5 +1,5 @@
 ---
-name: review-simplify-clean
+name: code-review
 description: Performs a final pre-merge code review and simplification pass on git diffs to eliminate over-engineering, enforce KISS and Uncle Bob's Clean Code rules, verify 100% BDD scenario coverage, and confirm all tests pass before opening a GitLab Merge Request.
 ---
 

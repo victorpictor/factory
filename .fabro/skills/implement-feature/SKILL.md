@@ -1,5 +1,5 @@
 ---
-name: implement-bdd-clean
+name: implement-feature
 description: Implements inline BDD Gherkin specifications using strict test-first development (TDD/BDD), KISS (Keep It Simple), and Robert C. Martin's Clean Code principles.
 ---
 
