@@ -43,6 +43,17 @@ class CreateGameResponse(BaseModel):
     winner: Optional[str] = None
 
 
+class MoveResultResponse(BaseModel):
+    """Response model for move result."""
+    id: str
+    board: List[List[Optional[str]]]
+    current_player: str
+    status: str
+    winner: Optional[str] = None
+    success: bool
+    message: str
+
+
 @router.post("/games", response_model=CreateGameResponse, status_code=status.HTTP_201_CREATED)
 def create_game():
     """Create a new tic-tac-toe game."""
@@ -83,7 +94,7 @@ def get_game(game_id: str):
     )
 
 
-@router.post("/games/{game_id}/moves", response_model=dict)
+@router.post("/games/{game_id}/moves", response_model=MoveResultResponse)
 def make_move(game_id: str, move: MoveRequest):
     """Make a move in a game."""
     try:
@@ -106,15 +117,15 @@ def make_move(game_id: str, move: MoveRequest):
     # Return updated game state
     status_data = game.get_status()
     
-    return {
-        "id": game_id,
-        "board": game.board.grid,
-        "current_player": status_data["current_player"],
-        "status": status_data["status"],
-        "winner": status_data["winner"],
-        "success": result["success"],
-        "message": result["message"]
-    }
+    return MoveResultResponse(
+        id=game_id,
+        board=game.board.grid,
+        current_player=status_data["current_player"],
+        status=status_data["status"],
+        winner=status_data["winner"],
+        success=result["success"],
+        message=result["message"]
+    )
 
 
 @router.get("/games/{game_id}/moves", response_model=List[MoveResponse])

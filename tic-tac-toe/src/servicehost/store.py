@@ -24,10 +24,3 @@ class GameStore:
         """Get a game by ID, raises KeyError if not found."""
         return self._games[game_id]
     
-    def delete_game(self, game_id: str) -> None:
-        """Delete a game by ID, raises KeyError if not found."""
-        del self._games[game_id]
-    
-    def game_exists(self, game_id: str) -> bool:
-        """Check if a game exists."""
-        return game_id in self._games
