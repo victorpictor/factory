@@ -2,7 +2,7 @@ _version = 1
 
 [workflow]
 name = "new-feature"
-description = "Plan, approve, implement, and simplify a change"
+description = "Plan, approve, implement, and refactor a change"
 graph = "workflow.fabro"
 
 [run.environment]
