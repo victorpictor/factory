@@ -11,6 +11,9 @@ id = "local"
 [environments.local]
 provider = "local"
 
+[run.agent]
+fabro_tools = true
+
 [run.scm]
 owner = "victorpictor"
 repository = "factory"

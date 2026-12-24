@@ -5,10 +5,10 @@ digraph NewFeature {
     start [shape=Mdiamond, label="Start"]
     exit  [shape=Msquare, label="Exit"]
 
-    plan      [label="Plan", skills=["plan-feature"], prompt="Analyze the goal and codebase. Write a clear, step-by-step implementation plan to a Markdown file called plan.md. Include what files will change and why."]
+    plan      [label="Plan", prompt="Activate the plan-feature skill and follow it. Analyze the goal and codebase, then write a clear, step-by-step implementation plan to plan.md. Include what files will change and why."]
     approve   [shape=hexagon, label="Approve Plan"]
-    implement [label="Implement", skills=["implement-feature"], prompt="Read plan.md and implement every step. Make all the code changes described in the plan."]
-    refactor  [label="Refactor", skills=["code-review"], prompt="@prompts/refactor.md"]
+    implement [label="Implement", prompt="Activate the implement-feature skill and follow it. Read plan.md and implement every step, test-first as the skill directs."]
+    refactor  [label="Refactor", prompt="@prompts/refactor.md"]
 
     start -> plan -> approve
     approve -> implement [label="[A] Approve"]
